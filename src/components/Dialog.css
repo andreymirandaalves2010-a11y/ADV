@@ -1,0 +1,94 @@
+.dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(86vh, 820px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-gold);
+  background: var(--bg-2);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgba(3, 3, 3, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.dialog__panel {
+  position: relative;
+  padding: clamp(32px, 5vw, 60px);
+}
+.dialog__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: color var(--t-fast), transform var(--t-mid) var(--ease-out);
+}
+.dialog__close:hover {
+  color: var(--gold-2);
+  transform: rotate(90deg);
+}
+
+.dialog__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+.dialog__top .area-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--gold);
+}
+.dialog__title {
+  font-size: clamp(36px, 5vw, 56px);
+}
+.dialog__lead {
+  margin-top: 20px;
+  color: rgba(242, 240, 235, 0.82);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.dialog__list {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.dialog__list li {
+  position: relative;
+  padding: 14px 0 14px 26px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.dialog__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  background: var(--gold);
+}
+.dialog__note {
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+.dialog__cta {
+  margin-top: 30px;
+}
+
+.dialog__body p + p {
+  margin-top: 14px;
+}
+.dialog__body p {
+  color: rgba(242, 240, 235, 0.8);
+  font-size: 15px;
+  line-height: 1.75;
+}

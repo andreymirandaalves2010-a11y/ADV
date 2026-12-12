@@ -1,0 +1,114 @@
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  padding-top: var(--header-h);
+  padding-bottom: 6vh;
+}
+
+.hero__content {
+  position: relative;
+  max-width: 560px;
+}
+.hero__content::before {
+  content: '';
+  position: absolute;
+  inset: -20% -30% -20% -40%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0));
+  pointer-events: none;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--gold-2);
+  margin-bottom: clamp(22px, 3.6vh, 36px);
+}
+.hero__eyebrow-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left center;
+}
+
+.hero__title {
+  font-size: clamp(42px, 5.4vw, 98px);
+  line-height: 0.98;
+}
+
+.hero__text {
+  max-width: 36ch;
+  margin-top: clamp(22px, 3.6vh, 34px);
+}
+
+.hero__cta {
+  margin-top: clamp(28px, 5vh, 44px);
+}
+
+/* legenda no alto da coluna: ao rolar ela sobe e se afasta da escultura, sem cruzá-la */
+.hero__figure {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: clamp(8px, 2.2vh, 26px);
+  color: var(--muted);
+}
+.hero__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(242, 240, 235, 0.5);
+}
+.hero__hint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  animation: hint-pulse 2.4s var(--ease-out) infinite;
+}
+@keyframes hint-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(198, 163, 107, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(198, 163, 107, 0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+
+/* retrato: escultura no alto, texto embaixo */
+@media (max-aspect-ratio: 85/100) {
+  .hero {
+    grid-template-columns: 1fr;
+    align-items: end;
+    padding-bottom: 56px;
+  }
+  .hero__content {
+    max-width: none;
+  }
+  .hero__figure {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .hero__title {
+    font-size: clamp(38px, 10.4vw, 60px);
+  }
+  .hero__cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

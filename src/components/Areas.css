@@ -1,0 +1,308 @@
+.areas {
+  padding-top: clamp(110px, 20vh, 220px);
+  padding-bottom: clamp(110px, 20vh, 220px);
+}
+
+.areas__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 24px;
+  align-items: end;
+  margin-bottom: clamp(56px, 10vh, 110px);
+}
+.areas__head .section-label {
+  grid-column: 1 / -1;
+  margin-bottom: 30px;
+}
+.areas__title {
+  grid-column: 1 / span 7;
+  font-size: clamp(44px, 6vw, 112px);
+}
+.areas__intro {
+  grid-column: 9 / span 4;
+  max-width: 38ch;
+}
+
+/* ---------- grade com divisórias ---------- */
+.areas__grid {
+  position: relative;
+}
+.areas__line {
+  --glow: 0;
+  position: absolute;
+  top: 0;
+  left: calc(var(--pad) * -1);
+  right: calc(var(--pad) * -1);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(226, 193, 139, 0.15), var(--gold-2) 18%, var(--gold-2) 82%, rgba(226, 193, 139, 0.15));
+  transform-origin: left center;
+  box-shadow: 0 0 calc(18px * var(--glow)) calc(1px * var(--glow)) rgba(226, 193, 139, calc(0.7 * var(--glow)));
+  opacity: calc(0.45 + 0.55 * var(--glow));
+  z-index: 2;
+}
+
+.areas__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.area {
+  position: relative;
+  min-height: clamp(380px, 52vh, 500px);
+  isolation: isolate;
+  transition: background var(--t-mid) var(--ease-out);
+}
+.area:hover,
+.area:focus-within {
+  background: linear-gradient(180deg, rgba(198, 163, 107, 0.045), rgba(11, 11, 13, 0.6));
+}
+
+/* divisórias (animadas a partir da linha dourada) */
+.area__bt,
+.area__bl {
+  position: absolute;
+  background: var(--line-gold);
+  pointer-events: none;
+}
+.area__bt {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  transform-origin: left center;
+}
+.area__bl {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform-origin: center top;
+}
+.area:nth-child(-n + 3) .area__bt,
+.area:nth-child(3n + 1) .area__bl {
+  display: none;
+}
+
+/* luz que segue o cursor */
+.area__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(198, 163, 107, 0.16), transparent 62%);
+  opacity: 0;
+  transition: opacity var(--t-mid) var(--ease-out);
+  pointer-events: none;
+}
+.area:hover .area__glow {
+  opacity: 1;
+}
+
+/* borda dourada que percorre o card no hover */
+.area__frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.area__frame i {
+  position: absolute;
+  background: var(--gold);
+  transition: transform 0.55s var(--ease-inout);
+}
+.area__frame i:nth-child(1) {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.area__frame i:nth-child(2) {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition-delay: 0.08s;
+}
+.area__frame i:nth-child(3) {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition-delay: 0.16s;
+}
+.area__frame i:nth-child(4) {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition-delay: 0.24s;
+}
+.area:hover .area__frame i,
+.area:focus-within .area__frame i {
+  transform: scale(1);
+}
+
+.area__inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(30px, 3.4vw, 52px) clamp(24px, 2.8vw, 46px) clamp(28px, 3vw, 44px);
+}
+
+.area__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: auto;
+  padding-bottom: 40px;
+}
+.area-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--gold);
+  transition: transform var(--t-mid) var(--ease-out), color var(--t-mid);
+}
+.area:hover .area-icon {
+  transform: translateY(-4px);
+  color: var(--gold-2);
+}
+.area__num {
+  color: var(--muted);
+}
+
+.area__name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 2.4vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+}
+.area__desc {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 36ch;
+  min-height: calc(1.65em * 3); /* títulos alinhados entre os cards da mesma linha */
+}
+
+/* expansão do conteúdo no hover */
+.area__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t-mid) var(--ease-out);
+}
+.area__more > ul {
+  overflow: hidden;
+  min-height: 0;
+}
+.area:hover .area__more,
+.area:focus-within .area__more {
+  grid-template-rows: 1fr;
+}
+.area__topics {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.area__topics li:first-child {
+  margin-top: 18px;
+}
+.area__topics li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: rgba(242, 240, 235, 0.72);
+}
+.area__topics li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 8px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.area__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  align-self: flex-start;
+  color: var(--gold-2);
+  padding: 8px 0;
+}
+.area__link .btn__arrow {
+  transition: transform var(--t-mid) var(--ease-out);
+}
+.area__link:hover .btn__arrow,
+.area:hover .area__link .btn__arrow {
+  transform: translateX(6px);
+}
+/* o card inteiro é clicável pelo botão */
+.area__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+@media (max-width: 1100px) {
+  .areas__title {
+    grid-column: 1 / -1;
+  }
+  .areas__intro {
+    grid-column: 1 / span 8;
+    margin-top: 28px;
+  }
+  .areas__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .area:nth-child(-n + 3) .area__bt,
+  .area:nth-child(3n + 1) .area__bl {
+    display: block;
+  }
+  .area:nth-child(-n + 2) .area__bt,
+  .area:nth-child(2n + 1) .area__bl {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .areas__intro {
+    grid-column: 1 / -1;
+  }
+  .areas__list {
+    grid-template-columns: 1fr;
+  }
+  .area {
+    min-height: 0;
+  }
+  .area__desc {
+    min-height: 0;
+  }
+  .area .area__bt {
+    display: block !important;
+  }
+  .area:first-child .area__bt,
+  .area .area__bl {
+    display: none !important;
+  }
+  .area__top {
+    padding-bottom: 28px;
+  }
+  /* no toque não há hover: mostra os tópicos */
+  .area__more {
+    grid-template-rows: 1fr;
+  }
+}

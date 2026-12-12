@@ -1,0 +1,54 @@
+/* na margem esquerda, na vertical (espelha o "role para explorar" da abertura): não cruza o conteúdo */
+.counter {
+  position: fixed;
+  left: calc(var(--pad) * 0.5);
+  bottom: 30px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  mix-blend-mode: plus-lighter;
+}
+.counter .mono {
+  letter-spacing: 0.2em;
+}
+.counter__num {
+  color: var(--gold-2);
+  font-variant-numeric: tabular-nums;
+}
+.counter__total {
+  color: var(--muted);
+}
+.counter__track {
+  position: relative;
+  width: 1px;
+  height: 64px;
+  background: var(--line);
+  overflow: hidden;
+}
+.counter__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: center top;
+  transform: scaleY(0);
+}
+.counter__label {
+  animation: counter-in 0.8s var(--ease-out);
+}
+@keyframes counter-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 860px), (max-height: 560px) {
+  .counter {
+    display: none;
+  }
+}

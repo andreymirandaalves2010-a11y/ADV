@@ -1,0 +1,89 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px var(--pad) 30px;
+  color: var(--muted);
+}
+
+.intro__top,
+.intro__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.intro__top .mono:first-child {
+  color: var(--text);
+  letter-spacing: 0.32em;
+}
+
+[data-intro-ui] {
+  opacity: 0;
+}
+
+.intro__meter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.intro__count {
+  color: var(--gold-2);
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+}
+.intro__track {
+  position: relative;
+  width: clamp(80px, 14vw, 200px);
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.intro__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.intro__skip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0 14px 18px;
+  color: var(--text);
+  opacity: 0;
+  animation: intro-skip-in 0.9s var(--ease-out) 0.4s forwards;
+  transition: color var(--t-fast);
+}
+.intro__skip:hover {
+  color: var(--gold-2);
+}
+.intro__skip .btn__arrow {
+  transition: transform var(--t-mid) var(--ease-out);
+}
+.intro__skip:hover .btn__arrow {
+  transform: translateX(5px);
+}
+
+@keyframes intro-skip-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .intro__motto {
+    display: none;
+  }
+  .intro__track {
+    width: 64px;
+  }
+}

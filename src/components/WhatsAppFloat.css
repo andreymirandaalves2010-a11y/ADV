@@ -1,0 +1,38 @@
+.wa-float {
+  position: fixed;
+  right: var(--pad);
+  bottom: 24px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--line-gold);
+  background: rgba(11, 11, 13, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--gold-2);
+  transition:
+    background var(--t-mid) var(--ease-out),
+    color var(--t-mid) var(--ease-out);
+}
+.wa-float:hover {
+  background: var(--gold);
+  color: #0a0806;
+}
+.wa-float__label {
+  font-size: 10.5px;
+}
+@media (max-width: 560px) {
+  .wa-float {
+    right: 16px;
+    bottom: 16px;
+    width: 54px;
+    justify-content: center;
+    padding: 0;
+  }
+  .wa-float__label {
+    display: none;
+  }
+}

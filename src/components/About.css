@@ -1,0 +1,190 @@
+.about {
+  padding-top: clamp(120px, 24vh, 260px);
+  padding-bottom: clamp(110px, 20vh, 220px);
+  overflow: hidden;
+}
+
+.about__glyph {
+  position: absolute;
+  right: -2vw;
+  top: 4vh;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(320px, 52vw, 820px);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(198, 163, 107, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+
+.about__head {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 24px;
+  align-items: start;
+}
+.about__head .section-label {
+  grid-column: 1 / span 3;
+  padding-top: 1.4em;
+}
+.about__title {
+  grid-column: 4 / span 9;
+  font-size: clamp(44px, 6.6vw, 124px);
+}
+
+.about__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: clamp(64px, 12vh, 140px);
+  align-items: end;
+}
+
+.about__media {
+  grid-column: 1 / span 5;
+}
+.about__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0d0b08;
+}
+.about__inner {
+  position: absolute;
+  inset: -8% 0;
+  will-change: transform;
+}
+.about__inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about__media figcaption {
+  margin-top: 16px;
+  color: var(--muted);
+  transform-origin: left center;
+}
+
+.about__corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.8;
+}
+.about__corner--tl {
+  left: 14px;
+  top: 14px;
+  border-width: 1px 0 0 1px;
+}
+.about__corner--br {
+  right: 14px;
+  bottom: 14px;
+  border-width: 0 1px 1px 0;
+}
+
+/* composição: colunas caneladas iluminadas de lado */
+.about__art {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #17120b 0%, #0c0a07 55%, #050505 100%);
+}
+.about__art > span {
+  position: absolute;
+  inset: 0;
+}
+.about__art-cols {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.55) 0px,
+      rgba(226, 193, 139, 0.05) 7px,
+      rgba(226, 193, 139, 0.16) 13px,
+      rgba(226, 193, 139, 0.05) 19px,
+      rgba(0, 0, 0, 0.55) 26px
+    ),
+    linear-gradient(90deg, #050505 0 6%, transparent 6% 32%, #050505 32% 38%, transparent 38% 66%, #050505 66% 72%, transparent 72% 96%, #050505 96%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+.about__art-light {
+  background:
+    radial-gradient(70% 55% at 18% 8%, rgba(226, 193, 139, 0.55), transparent 70%),
+    radial-gradient(50% 40% at 85% 95%, rgba(198, 163, 107, 0.18), transparent 70%);
+  mix-blend-mode: screen;
+}
+.about__art-shade {
+  background: linear-gradient(100deg, rgba(5, 5, 5, 0) 30%, rgba(5, 5, 5, 0.75) 100%);
+}
+.about__art-grain {
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.about__text {
+  grid-column: 7 / span 5;
+  padding-bottom: 6vh;
+}
+.about__rule {
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 32px;
+  transform-origin: left center;
+}
+.about__text .lead {
+  font-size: clamp(18px, 1.5vw, 24px);
+  line-height: 1.6;
+  color: rgba(242, 240, 235, 0.82);
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 28px;
+  margin: 56px 0 0;
+}
+.about__stat {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.about__stat dt {
+  color: var(--muted);
+}
+.about__stat dd {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(44px, 4.4vw, 72px);
+  line-height: 1;
+  color: var(--gold-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .about__head .section-label,
+  .about__title {
+    grid-column: 1 / -1;
+  }
+  .about__head .section-label {
+    padding-top: 0;
+    margin-bottom: 28px;
+  }
+  .about__media {
+    grid-column: 1 / span 10;
+  }
+  .about__text {
+    grid-column: 1 / -1;
+    margin-top: 48px;
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 560px) {
+  .about__media {
+    grid-column: 1 / -1;
+  }
+}

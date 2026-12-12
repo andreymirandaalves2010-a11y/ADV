@@ -1,0 +1,69 @@
+.scene-canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.scene-canvas.is-on {
+  opacity: 1;
+}
+.scene-canvas[hidden] {
+  display: none;
+}
+
+/* ---------- fallback sem WebGL ---------- */
+.fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 72% 46%, rgba(198, 163, 107, 0.1), transparent 70%),
+    radial-gradient(40% 40% at 20% 80%, rgba(198, 163, 107, 0.05), transparent 70%),
+    var(--bg);
+}
+.fallback__art {
+  position: absolute;
+  right: 6vw;
+  top: 50%;
+  width: min(44vw, 560px);
+  transform: translateY(-50%);
+  color: var(--gold);
+  opacity: 0.85;
+}
+.fallback__dots {
+  position: absolute;
+  inset: 0;
+}
+.fallback__dots span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--gold-2);
+  opacity: 0.4;
+  animation: fallback-float 9s ease-in-out infinite alternate;
+}
+@keyframes fallback-float {
+  to {
+    transform: translate3d(0, -26px, 0);
+    opacity: 0.12;
+  }
+}
+@media (max-width: 760px) {
+  .fallback__art {
+    right: 50%;
+    top: 30%;
+    width: 78vw;
+    transform: translate(50%, -50%);
+    opacity: 0.5;
+  }
+}
